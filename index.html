@@ -98,11 +98,671 @@ table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--muted);
 <div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">Add customer</h2><form id="modalForm"><div class="formgrid" id="formFields"></div><div class="modal-actions"><button type="button" class="btn" id="cancelModal" data-i18n="cancel">Cancel</button><button class="btn primary" type="submit" data-i18n="save">Save</button></div></form></div></div>
 <div class="notice" id="notice"></div>
 
+
 <script>
-const KEY='clientflow_v1_data', LANG_KEY='clientflow_language';
-const translations={
-en:{dashboard:'Dashboard',customers:'Customers',orders:'Orders',followups:'Follow-ups',asideNote:'Simple customer management for growing stores.<br><br>V1 · Local demo',workspace:'Customer workspace',exportData:'Export data',addCustomer:'+ Add customer',totalCustomers:'Total customers',peopleWorkspace:'People in your workspace',prospects:'Prospects',potentialCustomers:'Potential customers',ordersRecorded:'Orders recorded',allOrderStatuses:'All order statuses',salesRecorded:'Sales recorded',paidOrdersOnly:'Paid orders only',recentCustomers:'Recent customers',viewAll:'View all',upcomingFollowups:'Upcoming follow-ups',viewReminders:'View reminders',customerDirectory:'Customer directory',searchCustomer:'Search name, email or phone',allStatuses:'All statuses',prospect:'Prospect',customer:'Customer',addOrder:'+ Add order',followupReminders:'Follow-up reminders',addReminder:'+ Add reminder',cancel:'Cancel',save:'Save',name:'Name',email:'Email',status:'Status',phone:'Phone',action:'Action',edit:'Edit',delete:'Delete',nothing:'Nothing here yet. Add your first record to get started.',recentEmpty:'Your customer list will appear here.',noReminders:'No pending reminders.',customerCol:'Customer',dueDate:'Due date',reminder:'Reminder',productItem:'Product / item',date:'Date',amount:'Amount',paymentStatus:'Payment status',done:'Done',pending:'Pending',markDone:'Mark done',fullName:'Full name',emailAddress:'Email address',phoneNumber:'Phone number',selectCustomer:'Customer',orderDate:'Order date',amountUsd:'Amount (USD)',reminderDate:'Reminder date',followupQuestion:'What should you follow up about?',addCustomerTitle:'Add customer',editCustomerTitle:'Edit customer',addOrderTitle:'Add order',addReminderTitle:'Add follow-up reminder',unknownCustomer:'Unknown customer',deleteConfirm:'Delete this record?',pageError:'A page error occurred. Please reload ClientFlow.',addBeforeOrder:'Add a customer before recording an order.',addBeforeReminder:'Add a customer before creating a reminder.',saved:'Saved successfully.',deleted:'Record deleted.',reminderCompleted:'Reminder completed.',backupExported:'Backup exported.',paid:'Paid',cancelled:'Cancelled'},
-fr:{dashboard:'Tableau de bord',customers:'Clients',orders:'Commandes',followups:'Suivis',asideNote:'Gestion simple des clients pour les boutiques en croissance.<br><br>V1 · Démo locale',workspace:'Espace de gestion des clients',exportData:'Exporter les données',addCustomer:'+ Ajouter un client',totalCustomers:'Nombre total de clients',peopleWorkspace:'Personnes dans votre espace',prospects:'Prospects',potentialCustomers:'Clients potentiels',ordersRecorded:'Commandes enregistrées',allOrderStatuses:'Tous les statuts de commande',salesRecorded:'Ventes enregistrées',paidOrdersOnly:'Commandes payées uniquement',recentCustomers:'Clients récents',viewAll:'Tout voir',upcomingFollowups:'Suivis à venir',viewReminders:'Voir les rappels',customerDirectory:'Répertoire des clients',searchCustomer:'Rechercher nom, e-mail ou téléphone',allStatuses:'Tous les statuts',prospect:'Prospect',customer:'Client',addOrder:'+ Ajouter une commande',followupReminders:'Rappels de suivi',addReminder:'+ Ajouter un rappel',cancel:'Annuler',save:'Enregistrer',name:'Nom',email:'E-mail',status:'Statut',phone:'Téléphone',action:'Action',edit:'Modifier',delete:'Supprimer',nothing:'Aucun élément pour le moment. Ajoutez votre premier enregistrement.',recentEmpty:'Votre liste de clients apparaîtra ici.',noReminders:'Aucun rappel en attente.',customerCol:'Client',dueDate:'Échéance',reminder:'Rappel',productItem:'Produit / article',date:'Date',amount:'Montant',paymentStatus:'Statut du paiement',done:'Terminé',pending:'En attente',markDone:'Marquer comme terminé',fullName:'Nom complet',emailAddress:'Adresse e-mail',phoneNumber:'Numéro de téléphone',selectCustomer:'Client',orderDate:'Date de commande',amountUsd:'Montant (USD)',reminderDate:'Date du rappel',followupQuestion:'Sur quoi devez-vous effectuer un suivi ?',addCustomerTitle:'Ajouter un client',editCustomerTitle:'Modifier le client',addOrderTitle:'Ajouter une commande',addReminderTitle:'Ajouter un rappel de suivi',unknownCustomer:'Client inconnu',deleteConfirm:'Supprimer cet élément ?',pageError:'Une erreur est survenue. Veuillez recharger ClientFlow.',addBeforeOrder:'Ajoutez un client avant d’enregistrer une commande.',addBeforeReminder:'Ajoutez un client avant de créer un rappel.',saved:'Enregistrement effectué.',deleted:'Élément supprimé.',reminderCompleted:'Rappel terminé.',backupExported:'Sauvegarde exportée.',paid:'Payé',cancelled:'Annulée'},
-es:{dashboard:'Panel',customers:'Clientes',orders:'Pedidos',followups:'Seguimientos',asideNote:'Gestión sencilla de clientes para tiendas en crecimiento.<br><br>V1 · Demostración local',workspace:'Espacio de clientes',exportData:'Exportar datos',addCustomer:'+ Añadir cliente',totalCustomers:'Total de clientes',peopleWorkspace:'Personas en tu espacio',prospects:'Prospectos',potentialCustomers:'Clientes potenciales',ordersRecorded:'Pedidos registrados',allOrderStatuses:'Todos los estados de pedido',salesRecorded:'Ventas registradas',paidOrdersOnly:'Solo pedidos pagados',recentCustomers:'Clientes recientes',viewAll:'Ver todos',upcomingFollowups:'Próximos seguimientos',viewReminders:'Ver recordatorios',customerDirectory:'Directorio de clientes',searchCustomer:'Buscar nombre, correo o teléfono',allStatuses:'Todos los estados',prospect:'Prospecto',customer:'Cliente',addOrder:'+ Añadir pedido',followupReminders:'Recordatorios de seguimiento',addReminder:'+ Añadir recordatorio',cancel:'Cancelar',save:'Guardar',name:'Nombre',email:'Correo',status:'Estado',phone:'Teléfono',action:'Acción',edit:'Editar',delete:'Eliminar',nothing:'Todavía no hay nada. Añade tu primer registro.',recentEmpty:'Tu lista de clientes aparecerá aquí.',noReminders:'No hay recordatorios pendientes.',customerCol:'Cliente',dueDate:'Fecha límite',reminder:'Recordatorio',productItem:'Producto / artículo',date:'Fecha',amount:'Importe',paymentStatus:'Estado del pago',done:'Hecho',pending:'Pendiente',markDone:'Marcar como hecho',fullName:'Nombre completo',emailAddress:'Dirección de correo',phoneNumber:'Número de teléfono',selectCustomer:'Cliente',orderDate:'Fecha del pedido',amountUsd:'Importe (USD)',reminderDate:'Fecha del recordatorio',followupQuestion:'¿Sobre qué debes hacer seguimiento?',addCustomerTitle:'Añadir cliente',editCustomerTitle:'Editar cliente',addOrderTitle:'Añadir pedido',addReminderTitle:'Añadir recordatorio',unknownCustomer:'Cliente desconocido',deleteConfirm:'¿Eliminar este registro?',pageError:'Se produjo un error. Recarga ClientFlow.',addBeforeOrder:'Añade un cliente antes de registrar un pedido.',addBeforeReminder:'Añade un cliente antes de crear un recordatorio.',saved:'Guardado correctamente.',deleted:'Registro eliminado.',reminderCompleted:'Recordatorio completado.',backupExported:'Copia de seguridad exportada.',paid:'Pagado',cancelled:'Cancelado'},
-pt:{dashboard:'Painel',customers:'Clientes',orders:'Pedidos',followups:'Acompanhamentos',asideNote:'Gestão simples de clientes para lojas em crescimento.<br><br>V1 · Demonstração local',workspace:'Espaço de gestão de clientes',exportData:'Exportar dados',addCustomer:'+ Adicionar cliente',totalCustomers:'Total de clientes',peopleWorkspace:'Pessoas no seu espaço',prospects:'Potenciais clientes',potentialCustomers:'Clientes potenciais',ordersRecorded:'Pedidos registados',allOrderStatuses:'Todos os estados dos pedidos',salesRecorded:'Vendas registadas',paidOrdersOnly:'Apenas pedidos pagos',recentCustomers:'Clientes recentes',viewAll:'Ver todos',upcomingFollowups:'Próximos acompanhamentos',viewReminders:'Ver lembretes',customerDirectory:'Diretório de clientes',searchCustomer:'Pesquisar nome, e-mail ou telefone',allStatuses:'Todos os estados',prospect:'Potencial cliente',customer:'Cliente',addOrder:'+ Adicionar pedido',followupReminders:'Lembretes de acompanhamento',addReminder:'+ Adicionar lembrete',cancel:'Cancelar',save:'Guardar',name:'Nome',email:'E-mail',status:'Estado',phone:'Telefone',action:'Ação',edit:'Editar',delete:'Eliminar',nothing:'Ainda não há registos. Adicione o primeiro para começar.',recentEmpty:'A sua lista de clientes aparecerá aqui.',noReminders:'Não há lembretes pendentes.',customerCol:'Cliente',dueDate:'Prazo',reminder:'Lembrete',productItem:'Produto / artigo',date:'Data',amount:'Valor',paymentStatus:'Estado do pagamento',done:'Concluído',pending:'Pendente',markDone:'Marcar como concluído',fullName:'Nome completo',emailAddress:'Endereço de e-mail',phoneNumber:'Número de telefone',selectCustomer:'Cliente',orderDate:'Data do pedido',amountUsd:'Valor (USD)',reminderDate:'Data do lembrete',followupQuestion:'Sobre o que deve fazer acompanhamento?',addCustomerTitle:'Adicionar cliente',editCustomerTitle:'Editar cliente',addOrderTitle:'Adicionar pedido',addReminderTitle:'Adicionar lembrete',unknownCustomer:'Cliente desconhecido',deleteConfirm:'Eliminar este registo?',pageError:'Ocorreu um erro. Recarregue o ClientFlow.',addBeforeOrder:'Adicione um cliente antes de registar um pedido.',addBeforeReminder:'Adicione um cliente antes de criar um lembrete.',saved:'Guardado com sucesso.',deleted:'Registo eliminado.',reminderCompleted:'Lembrete concluído.',backupExported:'Cópia de segurança exportada.',paid:'Pago',cancelled:'Cancelado'},
-de:{dashboard:'Übersicht',customers:'Kunden',orders:'Bestellungen',followups:'Nachverfolgung',asideNote:'Einfache Kundenverwaltung für wachsende Geschäfte.<br><br>V1 · Lokale Demo',workspace:'Kundenarbeitsbereich',exportData:'Daten exportieren',addCustomer:'+ Kunde hinzufügen',totalCustomers:'Kunden insgesamt',peopleWorkspace:'Personen in Ihrem Arbeitsbereich',prospects:'Interessenten',potentialCustomers:'Potenzielle Kunden',ordersRecorded:'Erfasste Bestellungen',allOrderStatuses:'Alle Bestellstatus',salesRecorded:'Erfasste Verkäufe',paidOrdersOnly:'Nur bezahlte Bestellungen',recentCustomers:'Neueste Kunden',viewAll:'Alle anzeigen',upcomingFollowups:'Anstehende Nachfassaktionen',viewReminders:'Erinnerungen ansehen',customerDirectory:'Kundenverzeichnis',searchCustomer:'Name, E-Mail oder Telefon suchen',allStatuses:'Alle Status',prospect:'Interessent',customer:'Kunde',addOrder:'+ Bestellung hinzufügen',followupReminders:'Erinnerungen zur Nachverfolgung',addReminder:'+ 
+'use strict';
+
+const KEY = 'clientflow_v1_data';
+const LANG_KEY = 'clientflow_language';
+
+const translations = {
+  en: {
+    dashboard:'Dashboard',customers:'Customers',orders:'Orders',followups:'Follow-ups',
+    asideNote:'Simple customer management for growing stores.<br><br>V1 · Local demo',
+    workspace:'Customer workspace',exportData:'Export data',addCustomer:'+ Add customer',
+    totalCustomers:'Total customers',peopleWorkspace:'People in your workspace',
+    prospects:'Prospects',potentialCustomers:'Potential customers',ordersRecorded:'Orders recorded',
+    allOrderStatuses:'All order statuses',salesRecorded:'Sales recorded',paidOrdersOnly:'Paid orders only',
+    recentCustomers:'Recent customers',viewAll:'View all',upcomingFollowups:'Upcoming follow-ups',
+    viewReminders:'View reminders',customerDirectory:'Customer directory',
+    searchCustomer:'Search name, email or phone',allStatuses:'All statuses',prospect:'Prospect',
+    customer:'Customer',addOrder:'+ Add order',followupReminders:'Follow-up reminders',
+    addReminder:'+ Add reminder',cancel:'Cancel',save:'Save',name:'Name',email:'Email',
+    status:'Status',phone:'Phone',action:'Action',edit:'Edit',delete:'Delete',
+    nothing:'Nothing here yet. Add your first record to get started.',
+    recentEmpty:'Your customer list will appear here.',noReminders:'No pending reminders.',
+    customerCol:'Customer',dueDate:'Due date',reminder:'Reminder',productItem:'Product / item',
+    date:'Date',amount:'Amount',paymentStatus:'Payment status',done:'Done',pending:'Pending',
+    markDone:'Mark done',fullName:'Full name',emailAddress:'Email address',
+    phoneNumber:'Phone number',selectCustomer:'Customer',orderDate:'Order date',
+    amountUsd:'Amount (USD)',reminderDate:'Reminder date',
+    followupQuestion:'What should you follow up about?',addCustomerTitle:'Add customer',
+    editCustomerTitle:'Edit customer',addOrderTitle:'Add order',
+    addReminderTitle:'Add follow-up reminder',unknownCustomer:'Unknown customer',
+    deleteConfirm:'Delete this record?',pageError:'A page error occurred. Please reload ClientFlow.',
+    addBeforeOrder:'Add a customer before recording an order.',
+    addBeforeReminder:'Add a customer before creating a reminder.',
+    saved:'Saved successfully.',deleted:'Record deleted.',reminderCompleted:'Reminder completed.',
+    backupExported:'Backup exported.',paid:'Paid',cancelled:'Cancelled',
+    unpaid:'Pending',customerNameRequired:'Please enter the customer name.',
+    productRequired:'Please enter a product or item.',reminderRequired:'Please enter a reminder.',
+    noCustomers:'No customers yet.',noOrders:'No orders yet.',noFollowups:'No reminders yet.',
+    confirmDeleteCustomer:'Delete this customer?',confirmDeleteOrder:'Delete this order?',
+    confirmDeleteFollowup:'Delete this reminder?',language:'Language'
+  },
+  fr: {
+    dashboard:'Tableau de bord',customers:'Clients',orders:'Commandes',followups:'Suivis',
+    asideNote:'Gestion simple des clients pour les boutiques en croissance.<br><br>V1 · Démo locale',
+    workspace:'Espace de gestion des clients',exportData:'Exporter les données',
+    addCustomer:'+ Ajouter un client',totalCustomers:'Nombre total de clients',
+    peopleWorkspace:'Personnes dans votre espace',prospects:'Prospects',
+    potentialCustomers:'Clients potentiels',ordersRecorded:'Commandes enregistrées',
+    allOrderStatuses:'Tous les statuts de commande',salesRecorded:'Ventes enregistrées',
+    paidOrdersOnly:'Commandes payées uniquement',recentCustomers:'Clients récents',
+    viewAll:'Tout voir',upcomingFollowups:'Suivis à venir',viewReminders:'Voir les rappels',
+    customerDirectory:'Répertoire des clients',
+    searchCustomer:'Rechercher nom, e-mail ou téléphone',allStatuses:'Tous les statuts',
+    prospect:'Prospect',customer:'Client',addOrder:'+ Ajouter une commande',
+    followupReminders:'Rappels de suivi',addReminder:'+ Ajouter un rappel',cancel:'Annuler',
+    save:'Enregistrer',name:'Nom',email:'E-mail',status:'Statut',phone:'Téléphone',
+    action:'Action',edit:'Modifier',delete:'Supprimer',
+    nothing:'Aucun élément pour le moment. Ajoutez votre premier enregistrement.',
+    recentEmpty:'Votre liste de clients apparaîtra ici.',noReminders:'Aucun rappel en attente.',
+    customerCol:'Client',dueDate:'Échéance',reminder:'Rappel',productItem:'Produit / article',
+    date:'Date',amount:'Montant',paymentStatus:'Statut du paiement',done:'Terminé',
+    pending:'En attente',markDone:'Marquer comme terminé',fullName:'Nom complet',
+    emailAddress:'Adresse e-mail',phoneNumber:'Numéro de téléphone',selectCustomer:'Client',
+    orderDate:'Date de commande',amountUsd:'Montant (USD)',reminderDate:'Date du rappel',
+    followupQuestion:'Sur quoi devez-vous effectuer un suivi ?',addCustomerTitle:'Ajouter un client',
+    editCustomerTitle:'Modifier le client',addOrderTitle:'Ajouter une commande',
+    addReminderTitle:'Ajouter un rappel de suivi',unknownCustomer:'Client inconnu',
+    deleteConfirm:'Supprimer cet élément ?',pageError:'Une erreur est survenue. Veuillez recharger ClientFlow.',
+    addBeforeOrder:'Ajoutez un client avant d’enregistrer une commande.',
+    addBeforeReminder:'Ajoutez un client avant de créer un rappel.',
+    saved:'Enregistrement effectué.',deleted:'Élément supprimé.',reminderCompleted:'Rappel terminé.',
+    backupExported:'Sauvegarde exportée.',paid:'Payé',cancelled:'Annulée',
+    unpaid:'En attente',customerNameRequired:'Veuillez saisir le nom du client.',
+    productRequired:'Veuillez saisir un produit ou un article.',
+    reminderRequired:'Veuillez saisir le contenu du rappel.',noCustomers:'Aucun client pour le moment.',
+    noOrders:'Aucune commande pour le moment.',noFollowups:'Aucun rappel pour le moment.',
+    confirmDeleteCustomer:'Supprimer ce client ?',confirmDeleteOrder:'Supprimer cette commande ?',
+    confirmDeleteFollowup:'Supprimer ce rappel ?',language:'Langue'
+  },
+  es: {
+    dashboard:'Panel',customers:'Clientes',orders:'Pedidos',followups:'Seguimientos',
+    asideNote:'Gestión sencilla de clientes para tiendas en crecimiento.<br><br>V1 · Demostración local',
+    workspace:'Espacio de clientes',exportData:'Exportar datos',addCustomer:'+ Añadir cliente',
+    totalCustomers:'Total de clientes',peopleWorkspace:'Personas en tu espacio',
+    prospects:'Prospectos',potentialCustomers:'Clientes potenciales',
+    ordersRecorded:'Pedidos registrados',allOrderStatuses:'Todos los estados de pedido',
+    salesRecorded:'Ventas registradas',paidOrdersOnly:'Solo pedidos pagados',
+    recentCustomers:'Clientes recientes',viewAll:'Ver todos',
+    upcomingFollowups:'Próximos seguimientos',viewReminders:'Ver recordatorios',
+    customerDirectory:'Directorio de clientes',searchCustomer:'Buscar nombre, correo o teléfono',
+    allStatuses:'Todos los estados',prospect:'Prospecto',customer:'Cliente',
+    addOrder:'+ Añadir pedido',followupReminders:'Recordatorios de seguimiento',
+    addReminder:'+ Añadir recordatorio',cancel:'Cancelar',save:'Guardar',name:'Nombre',
+    email:'Correo',status:'Estado',phone:'Teléfono',action:'Acción',edit:'Editar',
+    delete:'Eliminar',nothing:'Todavía no hay nada. Añade tu primer registro.',
+    recentEmpty:'Tu lista de clientes aparecerá aquí.',noReminders:'No hay recordatorios pendientes.',
+    customerCol:'Cliente',dueDate:'Fecha límite',reminder:'Recordatorio',
+    productItem:'Producto / artículo',date:'Fecha',amount:'Importe',
+    paymentStatus:'Estado del pago',done:'Hecho',pending:'Pendiente',
+    markDone:'Marcar como hecho',fullName:'Nombre completo',
+    emailAddress:'Dirección de correo',phoneNumber:'Número de teléfono',
+    selectCustomer:'Cliente',orderDate:'Fecha del pedido',amountUsd:'Importe (USD)',
+    reminderDate:'Fecha del recordatorio',followupQuestion:'¿Sobre qué debes hacer seguimiento?',
+    addCustomerTitle:'Añadir cliente',editCustomerTitle:'Editar cliente',
+    addOrderTitle:'Añadir pedido',addReminderTitle:'Añadir recordatorio',
+    unknownCustomer:'Cliente desconocido',deleteConfirm:'¿Eliminar este registro?',
+    pageError:'Se produjo un error. Recarga ClientFlow.',
+    addBeforeOrder:'Añade un cliente antes de registrar un pedido.',
+    addBeforeReminder:'Añade un cliente antes de crear un recordatorio.',
+    saved:'Guardado correctamente.',deleted:'Registro eliminado.',
+    reminderCompleted:'Recordatorio completado.',backupExported:'Copia de seguridad exportada.',
+    paid:'Pagado',cancelled:'Cancelado',unpaid:'Pendiente',
+    customerNameRequired:'Introduce el nombre del cliente.',
+    productRequired:'Introduce un producto o artículo.',
+    reminderRequired:'Introduce el contenido del recordatorio.',
+    noCustomers:'Todavía no hay clientes.',noOrders:'Todavía no hay pedidos.',
+    noFollowups:'Todavía no hay recordatorios.',
+    confirmDeleteCustomer:'¿Eliminar este cliente?',confirmDeleteOrder:'¿Eliminar este pedido?',
+    confirmDeleteFollowup:'¿Eliminar este recordatorio?',language:'Idioma'
+  },
+  pt: {
+    dashboard:'Painel',customers:'Clientes',orders:'Pedidos',followups:'Acompanhamentos',
+    asideNote:'Gestão simples de clientes para lojas em crescimento.<br><br>V1 · Demonstração local',
+    workspace:'Espaço de gestão de clientes',exportData:'Exportar dados',
+    addCustomer:'+ Adicionar cliente',totalCustomers:'Total de clientes',
+    peopleWorkspace:'Pessoas no seu espaço',prospects:'Potenciais clientes',
+    potentialCustomers:'Clientes potenciais',ordersRecorded:'Pedidos registados',
+    allOrderStatuses:'Todos os estados dos pedidos',salesRecorded:'Vendas registadas',
+    paidOrdersOnly:'Apenas pedidos pagos',recentCustomers:'Clientes recentes',
+    viewAll:'Ver todos',upcomingFollowups:'Próximos acompanhamentos',
+    viewReminders:'Ver lembretes',customerDirectory:'Diretório de clientes',
+    searchCustomer:'Pesquisar nome, e-mail ou telefone',allStatuses:'Todos os estados',
+    prospect:'Potencial cliente',customer:'Cliente',addOrder:'+ Adicionar pedido',
+    followupReminders:'Lembretes de acompanhamento',addReminder:'+ Adicionar lembrete',
+    cancel:'Cancelar',save:'Guardar',name:'Nome',email:'E-mail',status:'Estado',
+    phone:'Telefone',action:'Ação',edit:'Editar',delete:'Eliminar',
+    nothing:'Ainda não há registos. Adicione o primeiro para começar.',
+    recentEmpty:'A sua lista de clientes aparecerá aqui.',noReminders:'Não há lembretes pendentes.',
+    customerCol:'Cliente',dueDate:'Prazo',reminder:'Lembrete',productItem:'Produto / artigo',
+    date:'Data',amount:'Valor',paymentStatus:'Estado do pagamento',done:'Concluído',
+    pending:'Pendente',markDone:'Marcar como concluído',fullName:'Nome completo',
+    emailAddress:'Endereço de e-mail',phoneNumber:'Número de telefone',selectCustomer:'Cliente',
+    orderDate:'Data do pedido',amountUsd:'Valor (USD)',reminderDate:'Data do lembrete',
+    followupQuestion:'Sobre o que deve fazer acompanhamento?',addCustomerTitle:'Adicionar cliente',
+    editCustomerTitle:'Editar cliente',addOrderTitle:'Adicionar pedido',
+    addReminderTitle:'Adicionar lembrete',unknownCustomer:'Cliente desconhecido',
+    deleteConfirm:'Eliminar este registo?',pageError:'Ocorreu um erro. Recarregue o ClientFlow.',
+    addBeforeOrder:'Adicione um cliente antes de registar um pedido.',
+    addBeforeReminder:'Adicione um cliente antes de criar um lembrete.',
+    saved:'Guardado com sucesso.',deleted:'Registo eliminado.',
+    reminderCompleted:'Lembrete concluído.',backupExported:'Cópia de segurança exportada.',
+    paid:'Pago',cancelled:'Cancelado',unpaid:'Pendente',
+    customerNameRequired:'Introduza o nome do cliente.',
+    productRequired:'Introduza um produto ou artigo.',
+    reminderRequired:'Introduza o conteúdo do lembrete.',
+    noCustomers:'Ainda não existem clientes.',noOrders:'Ainda não existem pedidos.',
+    noFollowups:'Ainda não existem lembretes.',
+    confirmDeleteCustomer:'Eliminar este cliente?',confirmDeleteOrder:'Eliminar este pedido?',
+    confirmDeleteFollowup:'Eliminar este lembrete?',language:'Idioma'
+  },
+  de: {
+    dashboard:'Übersicht',customers:'Kunden',orders:'Bestellungen',followups:'Nachverfolgung',
+    asideNote:'Einfache Kundenverwaltung für wachsende Geschäfte.<br><br>V1 · Lokale Demo',
+    workspace:'Kundenarbeitsbereich',exportData:'Daten exportieren',
+    addCustomer:'+ Kunde hinzufügen',totalCustomers:'Kunden insgesamt',
+    peopleWorkspace:'Personen in Ihrem Arbeitsbereich',prospects:'Interessenten',
+    potentialCustomers:'Potenzielle Kunden',ordersRecorded:'Erfasste Bestellungen',
+    allOrderStatuses:'Alle Bestellstatus',salesRecorded:'Erfasste Verkäufe',
+    paidOrdersOnly:'Nur bezahlte Bestellungen',recentCustomers:'Neueste Kunden',
+    viewAll:'Alle anzeigen',upcomingFollowups:'Anstehende Nachfassaktionen',
+    viewReminders:'Erinnerungen ansehen',customerDirectory:'Kundenverzeichnis',
+    searchCustomer:'Name, E-Mail oder Telefon suchen',allStatuses:'Alle Status',
+    prospect:'Interessent',customer:'Kunde',addOrder:'+ Bestellung hinzufügen',
+    followupReminders:'Erinnerungen zur Nachverfolgung',addReminder:'+ Erinnerung hinzufügen',
+    cancel:'Abbrechen',save:'Speichern',name:'Name',email:'E-Mail',status:'Status',
+    phone:'Telefon',action:'Aktion',edit:'Bearbeiten',delete:'Löschen',
+    nothing:'Noch keine Einträge. Fügen Sie Ihren ersten Eintrag hinzu.',
+    recentEmpty:'Ihre Kundenliste wird hier angezeigt.',noReminders:'Keine offenen Erinnerungen.',
+    customerCol:'Kunde',dueDate:'Fälligkeitsdatum',reminder:'Erinnerung',
+    productItem:'Produkt / Artikel',date:'Datum',amount:'Betrag',
+    paymentStatus:'Zahlungsstatus',done:'Erledigt',pending:'Ausstehend',
+    markDone:'Als erledigt markieren',fullName:'Vollständiger Name',
+    emailAddress:'E-Mail-Adresse',phoneNumber:'Telefonnummer',selectCustomer:'Kunde',
+    orderDate:'Bestelldatum',amountUsd:'Betrag (USD)',reminderDate:'Erinnerungsdatum',
+    followupQuestion:'Worum sollen Sie sich kümmern?',addCustomerTitle:'Kunde hinzufügen',
+    editCustomerTitle:'Kunde bearbeiten',addOrderTitle:'Bestellung hinzufügen',
+    addReminderTitle:'Erinnerung hinzufügen',unknownCustomer:'Unbekannter Kunde',
+    deleteConfirm:'Diesen Eintrag löschen?',pageError:'Ein Fehler ist aufgetreten. Bitte laden Sie ClientFlow neu.',
+    addBeforeOrder:'Fügen Sie einen Kunden hinzu, bevor Sie eine Bestellung erfassen.',
+    addBeforeReminder:'Fügen Sie einen Kunden hinzu, bevor Sie eine Erinnerung erstellen.',
+    saved:'Erfolgreich gespeichert.',deleted:'Eintrag gelöscht.',
+    reminderCompleted:'Erinnerung abgeschlossen.',backupExported:'Sicherung exportiert.',
+    paid:'Bezahlt',cancelled:'Storniert',unpaid:'Ausstehend',
+    customerNameRequired:'Bitte geben Sie den Kundennamen ein.',
+    productRequired:'Bitte geben Sie ein Produkt oder einen Artikel ein.',
+    reminderRequired:'Bitte geben Sie den Erinnerungstext ein.',
+    noCustomers:'Noch keine Kunden.',noOrders:'Noch keine Bestellungen.',
+    noFollowups:'Noch keine Erinnerungen.',
+    confirmDeleteCustomer:'Diesen Kunden löschen?',confirmDeleteOrder:'Diese Bestellung löschen?',
+    confirmDeleteFollowup:'Diese Erinnerung löschen?',language:'Sprache'
+  },
+  zh: {
+    dashboard:'仪表盘',customers:'客户',orders:'订单',followups:'跟进',
+    asideNote:'为成长中的商店提供简单的客户管理。<br><br>V1 · 本地演示',
+    workspace:'客户管理空间',exportData:'导出数据',addCustomer:'+ 添加客户',
+    totalCustomers:'客户总数',peopleWorkspace:'工作区中的客户',prospects:'潜在客户',
+    potentialCustomers:'潜在客户',ordersRecorded:'已记录订单',allOrderStatuses:'所有订单状态',
+    salesRecorded:'销售额',paidOrdersOnly:'仅统计已付款订单',recentCustomers:'最近客户',
+    viewAll:'查看全部',upcomingFollowups:'即将跟进',viewReminders:'查看提醒',
+    customerDirectory:'客户目录',searchCustomer:'搜索姓名、电子邮件或电话',
+    allStatuses:'所有状态',prospect:'潜在客户',customer:'正式客户',
+    addOrder:'+ 添加订单',followupReminders:'跟进提醒',addReminder:'+ 添加提醒',
+    cancel:'取消',save:'保存',name:'姓名',email:'电子邮件',status:'状态',
+    phone:'电话',action:'操作',edit:'编辑',delete:'删除',
+    nothing:'目前没有记录。请添加第一条记录。',
+    recentEmpty:'客户列表将在这里显示。',noReminders:'没有待处理的提醒。',
+    customerCol:'客户',dueDate:'截止日期',reminder:'提醒',productItem:'产品 / 项目',
+    date:'日期',amount:'金额',paymentStatus:'付款状态',done:'已完成',
+    pending:'待处理',markDone:'标记为完成',fullName:'姓名',
+    emailAddress:'电子邮件地址',phoneNumber:'电话号码',selectCustomer:'客户',
+    orderDate:'订单日期',amountUsd:'金额（美元）',reminderDate:'提醒日期',
+    followupQuestion:'需要跟进什么内容？',addCustomerTitle:'添加客户',
+    editCustomerTitle:'编辑客户',addOrderTitle:'添加订单',addReminderTitle:'添加跟进提醒',
+    unknownCustomer:'未知客户',deleteConfirm:'确定删除此记录吗？',
+    pageError:'页面发生错误。请重新加载 ClientFlow。',
+    addBeforeOrder:'请先添加客户，然后再记录订单。',
+    addBeforeReminder:'请先添加客户，然后再创建提醒。',
+    saved:'保存成功。',deleted:'记录已删除。',reminderCompleted:'提醒已完成。',
+    backupExported:'备份已导出。',paid:'已付款',cancelled:'已取消',unpaid:'待付款',
+    customerNameRequired:'请输入客户姓名。',productRequired:'请输入产品或项目。',
+    reminderRequired:'请输入提醒内容。',noCustomers:'目前没有客户。',
+    noOrders:'目前没有订单。',noFollowups:'目前没有提醒。',
+    confirmDeleteCustomer:'确定删除此客户吗？',confirmDeleteOrder:'确定删除此订单吗？',
+    confirmDeleteFollowup:'确定删除此提醒吗？',language:'语言'
+  }
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) || 'en';
+if (!translations[currentLang]) currentLang = 'en';
+
+let data = loadData();
+let modalMode = '';
+let editingId = null;
+
+function loadData() {
+  const empty = { customers: [], orders: [], followups: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!saved || typeof saved !== 'object') return empty;
+    return {
+      ...saved,
+      customers: Array.isArray(saved.customers) ? saved.customers : [],
+      orders: Array.isArray(saved.orders) ? saved.orders : [],
+      followups: Array.isArray(saved.followups) ? saved.followups : []
+    };
+  } catch (error) {
+    console.error('ClientFlow data could not be read:', error);
+    return empty;
+  }
+}
+
+function saveData() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function t(key) {
+  return translations[currentLang]?.[key] ?? translations.en[key] ?? key;
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  })[char]);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const key = element.dataset.i18n;
+    if (key === 'asideNote') element.innerHTML = t(key);
+    else element.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+    element.placeholder = t(element.dataset.i18nPlaceholder);
+  });
+  document.getElementById('languageSelect').value = currentLang;
+  const activeView = document.querySelector('.view.active')?.id || 'dashboard';
+  document.getElementById('pageTitle').textContent = t(activeView);
+  document.getElementById('languageSelect').setAttribute('aria-label', t('language'));
+  renderAll();
+  if (modalMode) buildModalFields();
+}
+
+function setLanguage(language) {
+  if (!translations[language]) return;
+  currentLang = language;
+  localStorage.setItem(LANG_KEY, language);
+  applyLanguage();
+}
+
+function notify(message) {
+  const notice = document.getElementById('notice');
+  notice.textContent = message;
+  notice.style.display = 'block';
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => { notice.style.display = 'none'; }, 2600);
+}
+
+function makeId() {
+  return (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+}
+
+function showView(viewId) {
+  if (!document.getElementById(viewId)) return;
+  document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === viewId));
+  document.querySelectorAll('.nav button[data-view]').forEach(button => {
+    button.classList.toggle('active', button.dataset.view === viewId);
+  });
+  document.getElementById('pageTitle').textContent = t(viewId);
+}
+
+function customerName(customerId) {
+  const customer = data.customers.find(item => String(item.id) === String(customerId));
+  return customer ? (customer.name || customer.fullName || t('unknownCustomer')) : t('unknownCustomer');
+}
+
+function formatDate(value) {
+  if (!value) return '—';
+  const date = new Date(value + (String(value).length === 10 ? 'T00:00:00' : ''));
+  if (Number.isNaN(date.getTime())) return escapeHTML(value);
+  try {
+    return new Intl.DateTimeFormat(currentLang, { dateStyle:'medium' }).format(date);
+  } catch (_) {
+    return date.toLocaleDateString();
+  }
+}
+
+function formatMoney(value) {
+  const number = Number(value) || 0;
+  try {
+    return new Intl.NumberFormat(currentLang, { style:'currency', currency:'USD' }).format(number);
+  } catch (_) {
+    return '$' + number.toFixed(2);
+  }
+}
+
+function statusLabel(status) {
+  const value = String(status || '').toLowerCase();
+  if (value === 'prospect') return t('prospect');
+  if (value === 'customer') return t('customer');
+  if (value === 'paid') return t('paid');
+  if (value === 'cancelled' || value === 'canceled') return t('cancelled');
+  if (value === 'pending' || value === 'unpaid') return t('pending');
+  if (value === 'done' || value === 'completed') return t('done');
+  return escapeHTML(status || t('pending'));
+}
+
+function actionButtons(type, id, isDone) {
+  const safeId = escapeHTML(id);
+  if (type === 'customer') {
+    return `<button class="btn small" type="button" data-action="edit-customer" data-id="${safeId}">${t('edit')}</button>
+      <button class="btn small" type="button" data-action="delete-customer" data-id="${safeId}">${t('delete')}</button>`;
+  }
+  if (type === 'order') {
+    return `<button class="btn small" type="button" data-action="delete-order" data-id="${safeId}">${t('delete')}</button>`;
+  }
+  return `${isDone ? `<span class="pill done">${t('done')}</span>` : `<button class="btn small" type="button" data-action="complete-followup" data-id="${safeId}">${t('markDone')}</button>`}
+    <button class="btn small" type="button" data-action="delete-followup" data-id="${safeId}">${t('delete')}</button>`;
+}
+
+function renderCustomers() {
+  const target = document.getElementById('customerTable');
+  const search = (document.getElementById('customerSearch').value || '').trim().toLowerCase();
+  const filter = document.getElementById('customerFilter').value;
+  const rows = data.customers.filter(customer => {
+    const text = [customer.name, customer.fullName, customer.email, customer.phone].join(' ').toLowerCase();
+    const status = customer.status || 'Customer';
+    return (!search || text.includes(search)) && (!filter || status === filter);
+  });
+
+  if (!rows.length) {
+    target.innerHTML = `<div class="empty">${data.customers.length ? t('nothing') : t('noCustomers')}</div>`;
+    return;
+  }
+
+  target.innerHTML = `<table><thead><tr>
+    <th>${t('name')}</th><th>${t('email')}</th><th>${t('phone')}</th>
+    <th>${t('status')}</th><th>${t('action')}</th>
+  </tr></thead><tbody>${rows.map(customer => `<tr>
+    <td>${escapeHTML(customer.name || customer.fullName || '')}</td>
+    <td>${escapeHTML(customer.email || '—')}</td>
+    <td>${escapeHTML(customer.phone || '—')}</td>
+    <td><span class="pill ${String(customer.status || 'Customer').toLowerCase()}">${statusLabel(customer.status || 'Customer')}</span></td>
+    <td>${actionButtons('customer', customer.id)}</td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function renderOrders() {
+  const target = document.getElementById('orderTable');
+  if (!data.orders.length) {
+    target.innerHTML = `<div class="empty">${t('noOrders')}</div>`;
+    return;
+  }
+  const rows = [...data.orders].sort((a,b) => String(b.date || '').localeCompare(String(a.date || '')));
+  target.innerHTML = `<table><thead><tr>
+    <th>${t('customerCol')}</th><th>${t('productItem')}</th><th>${t('date')}</th>
+    <th>${t('amount')}</th><th>${t('paymentStatus')}</th><th>${t('action')}</th>
+  </tr></thead><tbody>${rows.map(order => `<tr>
+    <td>${escapeHTML(customerName(order.customerId))}</td>
+    <td>${escapeHTML(order.product || order.item || order.name || '')}</td>
+    <td>${formatDate(order.date)}</td><td>${formatMoney(order.amount)}</td>
+    <td><span class="pill ${String(order.status || 'Pending').toLowerCase()}">${statusLabel(order.status || 'Pending')}</span></td>
+    <td>${actionButtons('order', order.id)}</td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function renderFollowups() {
+  const target = document.getElementById('followupTable');
+  if (!data.followups.length) {
+    target.innerHTML = `<div class="empty">${t('noFollowups')}</div>`;
+    return;
+  }
+  const rows = [...data.followups].sort((a,b) => String(a.date || '').localeCompare(String(b.date || '')));
+  target.innerHTML = `<table><thead><tr>
+    <th>${t('customerCol')}</th><th>${t('reminder')}</th><th>${t('dueDate')}</th>
+    <th>${t('status')}</th><th>${t('action')}</th>
+  </tr></thead><tbody>${rows.map(item => {
+    const completed = Boolean(item.done || item.completed);
+    return `<tr><td>${escapeHTML(customerName(item.customerId))}</td>
+      <td>${escapeHTML(item.text || item.reminder || item.note || '')}</td>
+      <td>${formatDate(item.date)}</td>
+      <td><span class="pill ${completed ? 'done' : 'pending'}">${completed ? t('done') : t('pending')}</span></td>
+      <td>${actionButtons('followup', item.id, completed)}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function renderDashboard() {
+  document.getElementById('totalCustomers').textContent = data.customers.length;
+  document.getElementById('totalProspects').textContent =
+    data.customers.filter(customer => String(customer.status || '').toLowerCase() === 'prospect').length;
+  document.getElementById('totalOrders').textContent = data.orders.length;
+  const sales = data.orders
+    .filter(order => String(order.status || '').toLowerCase() === 'paid')
+    .reduce((sum, order) => sum + (Number(order.amount) || 0), 0);
+  document.getElementById('totalSales').textContent = formatMoney(sales);
+
+  const recent = [...data.customers].slice(-5).reverse();
+  document.getElementById('recentCustomers').innerHTML = recent.length
+    ? `<table><thead><tr><th>${t('name')}</th><th>${t('email')}</th><th>${t('status')}</th></tr></thead><tbody>
+      ${recent.map(customer => `<tr><td>${escapeHTML(customer.name || customer.fullName || '')}</td>
+      <td>${escapeHTML(customer.email || '—')}</td><td>${statusLabel(customer.status || 'Customer')}</td></tr>`).join('')}
+      </tbody></table>`
+    : `<div class="empty">${t('recentEmpty')}</div>`;
+
+  const upcoming = data.followups.filter(item => !(item.done || item.completed)).slice(0,5);
+  document.getElementById('upcoming').innerHTML = upcoming.length
+    ? `<table><thead><tr><th>${t('customerCol')}</th><th>${t('reminder')}</th><th>${t('dueDate')}</th></tr></thead><tbody>
+      ${upcoming.map(item => `<tr><td>${escapeHTML(customerName(item.customerId))}</td>
+      <td>${escapeHTML(item.text || item.reminder || item.note || '')}</td><td>${formatDate(item.date)}</td></tr>`).join('')}
+      </tbody></table>`
+    : `<div class="empty">${t('noReminders')}</div>`;
+}
+
+function renderAll() {
+  renderDashboard();
+  renderCustomers();
+  renderOrders();
+  renderFollowups();
+}
+
+function openModal(mode, recordId = null) {
+  modalMode = mode;
+  editingId = recordId;
+  buildModalFields();
+  document.getElementById('modalBack').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('modalBack').classList.remove('show');
+  document.getElementById('formFields').innerHTML = '';
+  modalMode = '';
+  editingId = null;
+}
+
+function field(labelKey, name, value = '', type = 'text', wide = false, required = false) {
+  return `<label class="${wide ? 'wide' : ''}">${t(labelKey)}
+    <input class="field" name="${name}" type="${type}" value="${escapeHTML(value)}" ${required ? 'required' : ''}>
+  </label>`;
+}
+
+function buildModalFields() {
+  const fields = document.getElementById('formFields');
+  const title = document.getElementById('modalTitle');
+  let html = '';
+
+  if (modalMode === 'customer' || modalMode === 'editCustomer') {
+    const customer = data.customers.find(item => String(item.id) === String(editingId)) || {};
+    title.textContent = modalMode === 'editCustomer' ? t('editCustomerTitle') : t('addCustomerTitle');
+    html += field('fullName','name',customer.name || customer.fullName || '', 'text', true, true);
+    html += field('emailAddress','email',customer.email || '', 'email');
+    html += field('phoneNumber','phone',customer.phone || '', 'tel');
+    html += `<label>${t('status')}<select class="field" name="status">
+      <option value="Prospect" ${(customer.status || 'Customer') === 'Prospect' ? 'selected' : ''}>${t('prospect')}</option>
+      <option value="Customer" ${(customer.status || 'Customer') === 'Customer' ? 'selected' : ''}>${t('customer')}</option>
+    </select></label>`;
+  } else if (modalMode === 'order') {
+    title.textContent = t('addOrderTitle');
+    html += `<label class="wide">${t('selectCustomer')}<select class="field" name="customerId" required>
+      ${data.customers.map(customer => `<option value="${escapeHTML(customer.id)}">${escapeHTML(customer.name || customer.fullName || '')}</option>`).join('')}
+    </select></label>`;
+    html += field('productItem','product','','text',true,true);
+    html += field('orderDate','date',new Date().toISOString().slice(0,10),'date');
+    html += field('amountUsd','amount','0','number');
+    html += `<label>${t('paymentStatus')}<select class="field" name="status">
+      <option value="Pending">${t('pending')}</option><option value="Paid">${t('paid')}</option>
+      <option value="Cancelled">${t('cancelled')}</option></select></label>`;
+  } else if (modalMode === 'followup') {
+    title.textContent = t('addReminderTitle');
+    html += `<label class="wide">${t('selectCustomer')}<select class="field" name="customerId" required>
+      ${data.customers.map(customer => `<option value="${escapeHTML(customer.id)}">${escapeHTML(customer.name || customer.fullName || '')}</option>`).join('')}
+    </select></label>`;
+    html += field('followupQuestion','text','','text',true,true);
+    html += field('reminderDate','date',new Date().toISOString().slice(0,10),'date');
+  }
+
+  fields.innerHTML = html;
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const values = Object.fromEntries(formData.entries());
+
+  if (modalMode === 'customer' || modalMode === 'editCustomer') {
+    if (!values.name.trim()) return notify(t('customerNameRequired'));
+    if (modalMode === 'editCustomer') {
+      const customer = data.customers.find(item => String(item.id) === String(editingId));
+      if (customer) Object.assign(customer, {
+        name: values.name.trim(), email: values.email.trim(),
+        phone: values.phone.trim(), status: values.status
+      });
+    } else {
+      data.customers.push({
+        id: makeId(), name: values.name.trim(), email: values.email.trim(),
+        phone: values.phone.trim(), status: values.status, createdAt: new Date().toISOString()
+      });
+    }
+  } else if (modalMode === 'order') {
+    if (!values.product.trim()) return notify(t('productRequired'));
+    data.orders.push({
+      id: makeId(), customerId: values.customerId, product: values.product.trim(),
+      date: values.date || new Date().toISOString().slice(0,10),
+      amount: Number(values.amount) || 0, status: values.status || 'Pending'
+    });
+  } else if (modalMode === 'followup') {
+    if (!values.text.trim()) return notify(t('reminderRequired'));
+    data.followups.push({
+      id: makeId(), customerId: values.customerId, text: values.text.trim(),
+      date: values.date || new Date().toISOString().slice(0,10), done: false
+    });
+  }
+
+  saveData();
+  closeModal();
+  renderAll();
+  notify(t('saved'));
+}
+
+function deleteRecord(type, id) {
+  let messageKey;
+  if (type === 'customer') messageKey = 'confirmDeleteCustomer';
+  else if (type === 'order') messageKey = 'confirmDeleteOrder';
+  else messageKey = 'confirmDeleteFollowup';
+
+  if (!confirm(t(messageKey))) return;
+
+  if (type === 'customer') {
+    data.customers = data.customers.filter(item => String(item.id) !== String(id));
+    // Keep existing orders and reminders so deleting a customer does not erase their history.
+  } else if (type === 'order') {
+    data.orders = data.orders.filter(item => String(item.id) !== String(id));
+  } else {
+    data.followups = data.followups.filter(item => String(item.id) !== String(id));
+  }
+
+  saveData();
+  renderAll();
+  notify(t('deleted'));
+}
+
+function exportBackup() {
+  try {
+    const backup = {
+      app: 'ClientFlow',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: data
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type:'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'clientflow-backup-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify(t('backupExported'));
+  } catch (error) {
+    console.error('ClientFlow export failed:', error);
+    notify(t('pageError'));
+  }
+}
+
+document.getElementById('languageSelect').addEventListener('change', event => setLanguage(event.target.value));
+document.getElementById('exportBtn').addEventListener('click', exportBackup);
+document.getElementById('quickAdd').addEventListener('click', () => openModal('customer'));
+document.getElementById('addCustomer').addEventListener('click', () => openModal('customer'));
+document.getElementById('addOrder').addEventListener('click', () => {
+  if (!data.customers.length) return notify(t('addBeforeOrder'));
+  openModal('order');
+});
+document.getElementById('addFollowup').addEventListener('click', () => {
+  if (!data.customers.length) return notify(t('addBeforeReminder'));
+  openModal('followup');
+});
+document.getElementById('cancelModal').addEventListener('click', closeModal);
+document.getElementById('modalForm').addEventListener('submit', handleFormSubmit);
+document.getElementById('customerSearch').addEventListener('input', renderCustomers);
+document.getElementById('customerFilter').addEventListener('change', renderCustomers);
+
+document.querySelectorAll('.nav button[data-view]').forEach(button => {
+  button.addEventListener('click', () => showView(button.dataset.view));
+});
+document.querySelectorAll('[data-goto]').forEach(button => {
+  button.addEventListener('click', () => showView(button.dataset.goto));
+});
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  const { action, id } = button.dataset;
+  if (action === 'edit-customer') openModal('editCustomer', id);
+  if (action === 'delete-customer') deleteRecord('customer', id);
+  if (action === 'delete-order') deleteRecord('order', id);
+  if (action === 'delete-followup') deleteRecord('followup', id);
+  if (action === 'complete-followup') {
+    const item = data.followups.find(record => String(record.id) === String(id));
+    if (item) {
+      item.done = true;
+      saveData();
+      renderAll();
+      notify(t('reminderCompleted'));
+    }
+  }
+});
+
+document.getElementById('modalBack').addEventListener('click', event => {
+  if (event.target.id === 'modalBack') closeModal();
+});
+
+applyLanguage();
+</script>
+</body>
+</html>
